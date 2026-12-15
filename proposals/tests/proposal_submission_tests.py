@@ -236,9 +236,9 @@ class PreassessmentSubmitTestCase(
             status=0,
             metc="N",
             is_medical="N",
+            proposal=self.proposal,
         )
         wmo.save()
-        self.proposal.wmo = wmo
 
 
 class PreapprovedSubmitTestCase(
