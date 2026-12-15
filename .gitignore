@@ -3,7 +3,7 @@
 *.pot
 *.pyc
 __pycache__/
-.env*
+.env
 *.mo
 
 ### Project-specific ###
@@ -21,6 +21,7 @@ htmlcov/
 
 ### IDE ###
 .idea
+*~
 
 ### Docs ###
 docs/_build/
