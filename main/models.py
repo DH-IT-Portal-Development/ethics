@@ -82,24 +82,20 @@ class SettingModel(models.Model):
         blank=True,
     )
     supervision = models.BooleanField(
-        _(
-            "Vindt het afnemen van de taak plaats onder het toeziend oog \
-van de leraar of een ander persoon die bevoegd is?"
-        ),
+        _("Vindt het afnemen van de taak plaats onder het toeziend oog \
+van de leraar of een ander persoon die bevoegd is?"),
         null=True,
         blank=True,
     )
     leader_has_coc = models.BooleanField(
         _("Is de testleider in het bezit van een VOG?"),
-        help_text=_(
-            'Iedereen die op een school werkt moet in het bezit \
+        help_text=_('Iedereen die op een school werkt moet in het bezit \
         zijn van een Verklaring Omtrent Gedrag (VOG, zie \
         <a href="https://www.justis.nl/producten/vog/" \
         target="_blank">https://www.justis.nl/producten/vog/</a>). \
         Het is de verantwoordelijkheid van de school om hierom te vragen. \
         De FETC-GW neemt hierin een adviserende rol en wil de onderzoekers \
-        waarschuwen dat de school om een VOG kan vragen.'
-        ),
+        waarschuwen dat de school om een VOG kan vragen.'),
         null=True,
         blank=True,
     )

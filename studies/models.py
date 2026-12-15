@@ -194,15 +194,13 @@ class Study(models.Model):
             "Maakt je onderzoek gebruik van wils<u>on</u>bekwame volwassen "
             "deelnemers?"
         ),  # Note: Form labels with HTML are hard-coded in the Form meta class
-        help_text=_(
-            "Wilsonbekwame volwassenen zijn volwassenen waarvan \
+        help_text=_("Wilsonbekwame volwassenen zijn volwassenen waarvan \
 redelijkerwijs mag worden aangenomen dat ze onvoldoende kunnen inschatten \
 wat hun eventuele deelname allemaal behelst, en/of waarvan anderszins mag \
 worden aangenomen dat bewuste toestemming niet goed gerealiseerd kan worden \
 (bijvoorbeeld omdat ze niet goed hun eigen mening kunnen geven). \
 Hier dient in ieder geval altijd toestemming van een relevante \
-vertegenwoordiger te worden verkregen."
-        ),
+vertegenwoordiger te worden verkregen."),
         default=False,
     )
     legally_incapable_details = models.TextField(_("Licht toe"), blank=True)
@@ -246,10 +244,8 @@ vertegenwoordiger te worden verkregen."
     )
 
     has_traits = models.BooleanField(
-        _(
-            "Deelnemers kunnen geïncludeerd worden op bepaalde bijzondere kenmerken. \
-Is dit in jouw onderzoek bij (een deel van) de deelnemers het geval?"
-        ),
+        _("Deelnemers kunnen geïncludeerd worden op bepaalde bijzondere kenmerken. \
+Is dit in jouw onderzoek bij (een deel van) de deelnemers het geval?"),
         help_text=_(
             "In de meeste gevallen kun je dit soort gegevens alleen verzamelen als je \
 daar toestemming voor hebt: zie de \
@@ -270,16 +266,12 @@ eerst contact op met de <a href='mailto:privacy.gw@uu.nl'>privacy officer</a>, v
     )
     traits_details = models.CharField(_("Namelijk"), max_length=200, blank=True)
     necessity = models.CharField(
-        _(
-            "Is het, om de onderzoeksvraag beantwoord te krijgen, \
+        _("Is het, om de onderzoeksvraag beantwoord te krijgen, \
 noodzakelijk om het geselecteerde type deelnemer aan het onderzoek te \
-laten meedoen?"
-        ),
-        help_text=_(
-            "Is het bijvoorbeeld noodzakelijk om kinderen te testen, \
+laten meedoen?"),
+        help_text=_("Is het bijvoorbeeld noodzakelijk om kinderen te testen, \
 of zou je de vraag ook kunnen beantwoorden door volwassen deelnemers \
-te testen?"
-        ),
+te testen?"),
         max_length=1,
         choices=YesNoDoubt.choices,
         blank=True,
@@ -295,11 +287,9 @@ te testen?"
     compensation = models.ForeignKey(
         Compensation,
         verbose_name=_("Welke vergoeding krijgen deelnemers voor hun deelname?"),
-        help_text=_(
-            "Het standaardbedrag voor vergoeding aan de deelnemers \
+        help_text=_("Het standaardbedrag voor vergoeding aan de deelnemers \
 is €10,- per uur. Minderjarigen mogen geen geld ontvangen, maar wel een \
-cadeautje."
-        ),
+cadeautje."),
         null=True,
         blank=True,
         on_delete=models.CASCADE,
@@ -579,25 +569,19 @@ cadeautje."
     # These fields are kept for posterity as to not break older proposals.
     passive_consent = models.BooleanField(
         _("Maak je gebruik van passieve toestemming?"),
-        help_text=mark_safe_lazy(
-            _(
-                'Wanneer je kinderen via een instelling \
+        help_text=mark_safe_lazy(_('Wanneer je kinderen via een instelling \
 (dus ook school) werft en je de ouders niet laat ondertekenen, maar in \
 plaats daarvan de leiding van die instelling, dan maak je gebruik van \
 passieve toestemming. Je kan de templates vinden op \
 <a href="https://intranet.uu.nl/documenten-ethische-toetsingscommissie-gw" \
-target="_blank">de FETC-GW-website</a>.'
-            )
-        ),
+target="_blank">de FETC-GW-website</a>.')),
         null=True,
         blank=True,
     )
     passive_consent_details = models.TextField(
-        _(
-            "Licht je antwoord toe. Wij willen je wijzen op het reglement, \
+        _("Licht je antwoord toe. Wij willen je wijzen op het reglement, \
 sectie 3.1 'd' en 'e'. Passive consent is slechts in enkele gevallen \
-toegestaan en draagt niet de voorkeur van de commissie."
-        ),
+toegestaan en draagt niet de voorkeur van de commissie."),
         blank=True,
     )
 

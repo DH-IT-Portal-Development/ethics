@@ -8,7 +8,6 @@ from proposals.models import Proposal, Relation
 from studies.models import Registration
 from reviews.models import Review
 
-
 #
 # DATA FUNCTIONS
 #

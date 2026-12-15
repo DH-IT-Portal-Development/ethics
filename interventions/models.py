@@ -45,11 +45,9 @@ class Intervention(SettingModel):
     )
 
     has_controls = models.BooleanField(
-        _(
-            "Is er sprake van een controlegroep? (Let op: als de controlegroep \
+        _("Is er sprake van een controlegroep? (Let op: als de controlegroep \
 ook een ander soort taken krijgt, moet je hier een apart traject \
-voor aanmaken)"
-        ),
+voor aanmaken)"),
         default=False,
     )
 
@@ -60,11 +58,9 @@ voor aanmaken)"
 
     measurement = models.TextField(
         _("Hoe wordt het effect van de interventie gemeten?"),
-        help_text=_(
-            'Wanneer je de deelnemer extra taken laat uitvoeren, \
+        help_text=_('Wanneer je de deelnemer extra taken laat uitvoeren, \
 dus een taak die niet behoort tot het reguliere onderwijspakket, dan moet \
-je op de vorige pagina ook "takenonderzoek" aanvinken.'
-        ),
+je op de vorige pagina ook "takenonderzoek" aanvinken.'),
         blank=True,
     )
 

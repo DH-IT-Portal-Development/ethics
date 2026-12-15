@@ -201,11 +201,9 @@ class Proposal(models.Model):
         _(
             "Wat is de beoogde startdatum van het onderzoek waarvoor deze aanvraag wordt ingediend?"
         ),
-        help_text=_(
-            "NB: Voor een aanvraag van een onderzoek dat al gestart is voordat \
+        help_text=_("NB: Voor een aanvraag van een onderzoek dat al gestart is voordat \
 de FETC-GW de aanvraag heeft goedgekeurd kan geen formele goedkeuring meer \
-gegeven worden; de FETC-GW geeft in die gevallen een post-hoc advies."
-        ),
+gegeven worden; de FETC-GW geeft in die gevallen een post-hoc advies."),
         blank=True,
         null=True,
     )
@@ -230,12 +228,10 @@ gegeven worden; de FETC-GW geeft in die gevallen een post-hoc advies."
         ),
         max_length=200,
         unique=False,
-        help_text=_(
-            "De titel die je hier opgeeft is zichtbaar voor de \
+        help_text=_("De titel die je hier opgeeft is zichtbaar voor de \
 FETC-GW-leden en, wanneer de aanvraag is goedgekeurd, ook voor alle \
 medewerkers die in het archief van deze portal kijken. De titel mag niet \
-identiek zijn aan een vorige titel van een aanvraag die je hebt ingediend."
-        ),
+identiek zijn aan een vorige titel van een aanvraag die je hebt ingediend."),
     )
 
     summary = models.TextField(
@@ -366,13 +362,11 @@ identiek zijn aan een vorige titel van een aanvraag die je hebt ingediend."
     )
 
     embargo = models.BooleanField(
-        _(
-            "Als de deelnemers van je onderzoek moeten worden misleid, kan \
+        _("Als de deelnemers van je onderzoek moeten worden misleid, kan \
           je ervoor kiezen je applicatie pas later op te laten nemen in het \
           publieke archief en het archief voor gebruikers \
           van dit portaal. Wil je dat jouw onderzoek tijdelijk onder \
-          embargo wordt geplaatst?"
-        ),
+          embargo wordt geplaatst?"),
         default=None,
         blank=True,
         null=True,
@@ -616,10 +610,8 @@ identiek zijn aan een vorige titel van een aanvraag die je hebt ingediend."
     # References to other models
     relation = models.ForeignKey(
         Relation,
-        verbose_name=_(
-            "In welke hoedanigheid ben je betrokken \
-bij dit onderzoek?"
-        ),
+        verbose_name=_("In welke hoedanigheid ben je betrokken \
+bij dit onderzoek?"),
         on_delete=models.CASCADE,
         blank=False,
         null=True,
@@ -647,13 +639,11 @@ bij dit onderzoek?"
     )
 
     student_justification = models.TextField(
-        verbose_name=_(
-            "Studenten (die mensgebonden onderzoek uitvoeren binnen hun \
+        verbose_name=_("Studenten (die mensgebonden onderzoek uitvoeren binnen hun \
 studieprogramma) hoeven in principe geen aanvraag in te dienen bij de \
 FETC-GW. Bespreek met je begeleider of je daadwerkelijk een aanvraag \
 moet indienen. Als dat niet hoeft kun je nu je aanvraag afbreken. \
-Als dat wel moet, geef dan hier aan wat de reden is:"
-        ),
+Als dat wel moet, geef dan hier aan wat de reden is:"),
         max_length=500,
         blank=True,
     )
@@ -678,8 +668,7 @@ Als dat wel moet, geef dan hier aan wat de reden is:"
         verbose_name=_("Promotor/Begeleider"),
         blank=True,
         null=True,
-        help_text=_(
-            """Je aanvraag moet, als je alles hebt ingevuld, via de portal 
+        help_text=_("""Je aanvraag moet, als je alles hebt ingevuld, via de portal 
                     naar je promotor of begeleider gestuurd worden. Deze persoon 
                     is de eindverantwoordelijk onderzoeker, en zal de aanvraag 
                     vervolgens waar nodig kunnen aanpassen en indienen bij de FETC-GW.
@@ -688,8 +677,7 @@ Als dat wel moet, geef dan hier aan wat de reden is:"
                     waarschijnlijk eerst één keer inloggen in deze portal. 
                     Je kunt nog wel verder met de aanvraag, maar vergeet dit veld 
                     niet in te vullen voor je de aanvraag indient. Je aanvraag 
-                    zal dan namelijk niet in behandeling kunnen worden genomen."""
-        ),
+                    zal dan namelijk niet in behandeling kunnen worden genomen."""),
         on_delete=models.CASCADE,
     )
 
@@ -898,10 +886,8 @@ class Wmo(models.Model):
         JUDGED = 2, _("Beslissing METC geüpload")
 
     metc = models.CharField(
-        _(
-            "Vindt de dataverzameling plaats binnen het UMC Utrecht of \
-andere instelling waar toetsing door een METC verplicht is gesteld?"
-        ),
+        _("Vindt de dataverzameling plaats binnen het UMC Utrecht of \
+andere instelling waar toetsing door een METC verplicht is gesteld?"),
         max_length=1,
         choices=YesNoDoubt.choices,
         blank=True,
@@ -920,12 +906,9 @@ andere instelling waar toetsing door een METC verplicht is gesteld?"
     )
 
     is_medical = models.CharField(
-        _(
-            "Is de onderzoeksvraag medisch-wetenschappelijk van aard \
-(zoals gedefinieerd door de WMO)?"
-        ),
-        help_text=_(
-            "De definitie van medisch-wetenschappelijk onderzoek is: \
+        _("Is de onderzoeksvraag medisch-wetenschappelijk van aard \
+(zoals gedefinieerd door de WMO)?"),
+        help_text=_("De definitie van medisch-wetenschappelijk onderzoek is: \
 Medisch-wetenschappelijk onderzoek is onderzoek dat als doel heeft het \
 beantwoorden van een vraag op het gebied van ziekte en gezondheid \
 (etiologie, pathogenese, verschijnselen/symptomen, diagnose, preventie, \
@@ -933,19 +916,16 @@ uitkomst of behandeling van ziekte), door het op systematische wijze \
 vergaren en bestuderen van gegevens. Het onderzoek beoogt bij te dragen \
 aan medische kennis die ook geldend is voor populaties buiten de directe \
 onderzoekspopulatie. (CCMO-notitie, Definitie medisch-wetenschappelijk \
-onderzoek, 2005, ccmo.nl)"
-        ),
+onderzoek, 2005, ccmo.nl)"),
         max_length=1,
         choices=YesNoDoubt.choices,
         blank=True,
     )
 
     metc_application = models.BooleanField(
-        _(
-            "Je onderzoek moet beoordeeld worden door een METC, maar dient nog \
+        _("Je onderzoek moet beoordeeld worden door een METC, maar dient nog \
 wel bij de FETC-GW te worden geregistreerd. Is dit onderzoek al aangemeld \
-bij een METC?"
-        ),
+bij een METC?"),
         default=False,
     )
 
@@ -955,10 +935,8 @@ bij een METC?"
     )
 
     metc_decision_pdf = models.FileField(
-        _(
-            "Upload hier de beslissing van het METC \
-(in .pdf of .doc(x)-formaat)"
-        ),
+        _("Upload hier de beslissing van het METC \
+(in .pdf of .doc(x)-formaat)"),
         blank=True,
         validators=[validate_pdf_or_doc],
         upload_to=METC_DECISION_FILENAME,

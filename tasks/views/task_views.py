@@ -10,7 +10,6 @@ from ..forms import TaskForm
 from ..models import Task, Session
 from proposals.mixins import StepperContextMixin
 
-
 ######################
 # CRUD actions on Task
 ######################

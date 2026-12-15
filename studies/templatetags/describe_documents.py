@@ -10,7 +10,6 @@ from proposals.models import Proposal, Wmo
 from reviews.templatetags.documents_list import give_name
 from studies.models import Documents, Study
 
-
 register = template.Library()
 
 
@@ -60,11 +59,9 @@ def describe_file(file):
             "hoofdtraject",
             "het hoofdtraject",
         )
-        out_string = _(
-            """
+        out_string = _("""
             {} bij {} van aanvraag {}-{}: <i>{}</i>
-            """
-        ).format(
+            """).format(
             nice_name.capitalize(),
             trajectory_name,
             proposal.reviewing_committee.name,
@@ -72,11 +69,9 @@ def describe_file(file):
             escape(proposal.title),
         )
     else:
-        out_string = _(
-            """
+        out_string = _("""
             {} van aanvraag {}-{}: <i>{}</i>
-            """
-        ).format(
+            """).format(
             nice_name.capitalize(),
             proposal.reviewing_committee.name,
             proposal.reference_number,
