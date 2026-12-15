@@ -12,7 +12,7 @@
 {% endblock %}
 
 {% block html_head %}
-    <link rel="stylesheet" type="text/css" href="{% static 'main/diff.css' %}">
+    <link rel="stylesheet" href="{% static 'main/diff.css' %}">
     <script src="{% static 'main/js/htmldiff.js' %}"></script>
     <script>
         $(function () {
@@ -53,7 +53,8 @@
                 {% include section %}
             {% endfor %}
             <p class="mt-5 float-end">
-                <button class="btn btn-secondary" onclick="window.history.back();">{% trans "Terug naar de vorige pagina" %}</button>
+                <button class="btn btn-secondary"
+                        onclick="window.history.back();">{% trans "Terug naar de vorige pagina" %}</button>
             </p>
         </div>
     </div>

@@ -22,16 +22,16 @@
                 <tr class="diff-ignore">
                     <td>{{ row.verbose_name }}</td>
                     {# If the first object is missing, place a warning on the first TD #}
-                    {% if missing_object == 'old' %}
+                    {% if missing_object == "old" %}
                         <td rowspan='{{ rows|length }}' class="align-middle">
-                            <div class='alert alert-info'>{{ warning }}</div>
+                            <div class="alert alert-info">{{ warning }}</div>
                         </td>
                         <td>{{ row.value }}</td>
                         {# Otherwise, we're missing the second one, thus we place the warning on the second #}
-                    {% elif missing_object == 'new' %}
+                    {% elif missing_object == "new" %}
                         <td>{{ row.value }}</td>
                         <td rowspan='{{ rows|length }}' class="align-middle">
-                            <div class='alert alert-info'>{{ warning }}</div>
+                            <div class="alert alert-info">{{ warning }}</div>
                         </td>
                     {% endif %}
                 </tr>

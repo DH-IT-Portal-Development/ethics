@@ -9,9 +9,7 @@
 
 {% block html_head %}
     {{ block.super }}
-    <script type="text/javascript"
-            charset="utf8"
-            src="{% static 'proposals/js/wmo.js' %}"></script>
+    <script charset="utf8" src="{% static 'proposals/js/wmo.js' %}"></script>
     <script>
     $(function() {
         check_metc_required("{% url 'proposals:check_wmo' %}");

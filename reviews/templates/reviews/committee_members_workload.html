@@ -15,7 +15,7 @@
 {% block content %}
     <div class="uu-container">
         <div class="col-12">
-            <h3 class="mb-3">{% trans 'Lopende reviews' %} {{ committee }}</h3>
+            <h3 class="mb-3">{% trans "Lopende reviews" %} {{ committee }}</h3>
             <table class="dt w-100" data-language="{% datatables_lang %}">
                 <thead>
                     <tr>
@@ -33,11 +33,11 @@
                             <th scope="row">{{ decision.reviewer.get_full_name }}</th>
                             <td>
                                 {% if decision.review.proposal.is_revision == True %}
-                                    {% trans 'Revisie' %}
+                                    {% trans "Revisie" %}
                                 {% elif decision.review.short_route == True %}
-                                    {% trans 'Korte route' %}
+                                    {% trans "Korte route" %}
                                 {% else %}
-                                    {% trans 'Lange route' %}
+                                    {% trans "Lange route" %}
                                 {% endif %}
                             </td>
                             <td>
@@ -56,11 +56,11 @@
                 </tbody>
             </table>
             <br />
-            <h3 class="mb-3">{% trans 'Werkverdeling overzicht van afgelopen periode' %}</h3>
-            <p>{% trans 'Vul hieronder een start- en einddatum in voor de periode van dit overzicht.' %}</p>
+            <h3 class="mb-3">{% trans "Werkverdeling overzicht van afgelopen periode" %}</h3>
+            <p>{% trans "Vul hieronder een start- en einddatum in voor de periode van dit overzicht." %}</p>
             <form action=""
                   method="post"
-                  class="uu-form uu-form-no-gap "
+                  class="uu-form uu-form-no-gap"
                   enctype="multipart/form-data">
                 {% csrf_token %}
                 {{ form }}
@@ -92,4 +92,4 @@
                 </table>
             </div>
         </div>
-    {% endblock %}
+{% endblock %}

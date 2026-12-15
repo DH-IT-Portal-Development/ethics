@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% block pre-messages-content %}
-    {% include 'main/index_parts/cover.html' %}
+    {% include "main/index_parts/cover.html" %}
     <div class="uu-hero">
         <h2>{% trans "Startpagina" %} - {{ user.get_full_name }}</h2>
     </div>
@@ -104,7 +104,8 @@
     <div class="uu-hero text-bg-light justify-content-md-between justify-content-center flex-wrap gap-3">
         <a class="btn btn-outline-secondary"
            href="{% url 'proposals:my_archive' %}">{% trans "Bekijk mijn aanvragen" %}</a>
-        <a class="btn btn-outline-secondary" href="{% url 'proposals:start' %}">{% trans "Nieuwe aanvraag starten" %}</a>
+        <a class="btn btn-outline-secondary"
+           href="{% url 'proposals:start' %}">{% trans "Nieuwe aanvraag starten" %}</a>
         <a class="btn btn-outline-secondary"
            href="{% url 'proposals:copy_revision' %}">{% trans "Nieuwe revisie starten" %}</a>
         <a class="btn btn-outline-secondary"
@@ -117,7 +118,7 @@
     <div class="uu-container">
         <div class="row gx-3 gy-4">
             <div class="col-12 col-md-4">
-                <h3>{% trans 'Ondersteuning' %}</h3>
+                <h3>{% trans "Ondersteuning" %}</h3>
                 <p class="mb-2">
                     {% blocktrans trimmed %}
                         <strong>FETC-GW secretaris</strong>
@@ -148,7 +149,7 @@
                 </p>
             </div>
             <div class="col-12 col-md-4">
-                <h3>{% trans 'Links' %}</h3>
+                <h3>{% trans "Links" %}</h3>
                 <ul>
                     <li>
                         {% blocktrans trimmed %}
@@ -173,7 +174,7 @@
                 </ul>
             </div>
             <div class="col-12 col-md-4">
-                <h3>{% trans 'Feedback' %}</h3>
+                <h3>{% trans "Feedback" %}</h3>
                 <p>
                     {% blocktrans trimmed %}
                         Heb je een vraag over de werking van de portal, ontdek je een foutje, missende functionaliteit,

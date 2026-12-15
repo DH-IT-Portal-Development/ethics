@@ -75,7 +75,9 @@
                                 </tr>
                                 <tr>
                                     <td>{% trans "Bestand" %}</td>
-                                    <td>{% include slot.attachment with proposal=proposal normalized_filename=slot.get_fetc_filename %}</td>
+                                    <td>
+                                        {% include slot.attachment with proposal=proposal normalized_filename=slot.get_fetc_filename %}
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>{% trans "Commentaar" %}</td>
@@ -97,12 +99,12 @@
             {% if supervisor_decision %}
                 <a href="{% url "reviews:decide" supervisor_decision.pk %}"
                    class="btn btn-primary mt-3 mb-3">
-                {% else %}
-                    <a href="{% url "reviews:detail" review.pk %}"
-                       class="btn btn-primary mt-3 mb-3">
-                    {% endif %}
-                    {% trans "Terug naar beoordeling" %}
-                </a>
-            </div>
+            {% else %}
+                <a href="{% url "reviews:detail" review.pk %}"
+                   class="btn btn-primary mt-3 mb-3">
+            {% endif %}
+                {% trans "Terug naar beoordeling" %}
+            </a>
         </div>
-    {% endblock %}
+    </div>
+{% endblock %}
