@@ -5,20 +5,20 @@
 
 {% get_current_language as language_code %}
 {% block header_title %}
-    {% trans 'Goedgekeurde aanvragen' %} - {{ block.super }}
+    {% trans "Goedgekeurde aanvragen" %} - {{ block.super }}
 {% endblock %}
 
 {% block content %}
     <div class="uu-container">
         <div class="col-12">
-            <h2>{% trans 'Goedgekeurde aanvragen' %}</h2>
+            <h2>{% trans "Goedgekeurde aanvragen" %}</h2>
             <table class="table table-striped w-100 mt-5">
                 <thead>
                     <tr>
-                        <th>{% trans 'Referentie nummer' %}</th>
-                        <th>{% trans 'Titel' %}</th>
-                        <th>{% trans 'Datum goedgekeurd' %}</th>
-                        <th>{% trans 'FETC-GW kamer' %}</th>
+                        <th>{% trans "Referentie nummer" %}</th>
+                        <th>{% trans "Titel" %}</th>
+                        <th>{% trans "Datum goedgekeurd" %}</th>
+                        <th>{% trans "FETC-GW kamer" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -29,9 +29,9 @@
                             <td>{{ proposal.date_confirmed|date:"d M Y" }}</td>
                             <td>
                                 {% if proposal.reviewing_committee.name == "AK" %}
-                                    {% trans 'AK' %}
+                                    {% trans "AK" %}
                                 {% else %}
-                                    {% trans 'LK' %}
+                                    {% trans "LK" %}
                                 {% endif %}
                             </td>
                         </tr>

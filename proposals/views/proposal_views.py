@@ -162,10 +162,8 @@ class MySupervisedView(BaseProposalsView):
 
 class MyPracticeView(BaseProposalsView):
     title = _("Mijn oefenaanvragen")
-    body = _(
-        "Dit overzicht toont alle oefenaanvragen waar je als student, \
-onderzoeker of eindverantwoordelijke bij betrokken bent."
-    )
+    body = _("Dit overzicht toont alle oefenaanvragen waar je als student, \
+onderzoeker of eindverantwoordelijke bij betrokken bent.")
     is_modifiable = True
     is_submitted = False
 

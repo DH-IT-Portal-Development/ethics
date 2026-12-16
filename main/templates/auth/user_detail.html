@@ -14,11 +14,11 @@
             <h2>{{ user_object.get_full_name }}</h2>
             <table class="exportTable mb-2">
                 <tr>
-                    <th>{% trans 'Gebruiksersnaam' %}</th>
+                    <th>{% trans "Gebruiksersnaam" %}</th>
                     <td>{{ user_object.username }}</td>
                 </tr>
                 <tr>
-                    <th>{% trans 'E-mail' %}</th>
+                    <th>{% trans "E-mail" %}</th>
                     <td>{{ user_object.email }}</td>
                 </tr>
                 <tr>
@@ -29,7 +29,7 @@
                     <td>{{ user_object.date_joined }}</td>
                 </tr>
             </table>
-            <h3>{% trans 'Ingediende aanvragen' %}</h3>
+            <h3>{% trans "Ingediende aanvragen" %}</h3>
             <table class="dt" data-language="{% datatables_lang %}">
                 <thead>
                     <tr>
@@ -57,7 +57,7 @@
                             <td>
                                 {% if review.stage == review.Stages.CLOSED %}
                                     {% if review.proposal.has_minor_revision %}
-                                        {{ review.get_continuation_display }}{% trans ', met revisie' %}
+                                        {{ review.get_continuation_display }}{% trans ", met revisie" %}
                                     {% else %}
                                         {{ review.get_continuation_display }}
                                     {% endif %}

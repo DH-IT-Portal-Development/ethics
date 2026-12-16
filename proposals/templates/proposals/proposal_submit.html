@@ -16,9 +16,7 @@
 
 {% block html_head %}
     {{ block.super }}
-    <script type="text/javascript"
-            charset="utf8"
-            src="{% static 'proposals/js/word_counter.js' %}"></script>
+    <script charset="utf8" src="{% static 'proposals/js/word_counter.js' %}"></script>
     <script>
     $(function () {
         depends_on_value('embargo', 'True', 'embargo_end_date');
@@ -90,7 +88,7 @@
     </p>
     {% if not proposal.is_pre_assessment %}
         {% for study in proposal.study_set.all %}
-            {% if  study.has_missing_sessions %}
+            {% if study.has_missing_sessions %}
                 <div class="warning">
                     {% url "studies:design" study.pk as study_link %}
                     {% blocktrans trimmed with study_order=study.order %}

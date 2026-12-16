@@ -39,19 +39,19 @@
             {% endblocktrans %}
         {% endif %}
     {% endif %}
-</p>
+    </p>
 {% endblock %}
 
 {% block form-buttons %}
     <div class="mt-4 mb-3 w-100 d-flex">
         <a class="btn btn-secondary"
            href="{% url "proposals:attachments" pk=proposal.pk %}">
-            {% trans '<< Ga terug' %}
+            {% trans "<< Ga terug" %}
         </a>
         {% if view.editing %}
             <a class="btn btn-danger"
                href="{% url "proposals:detach_file" attachment_pk=form.instance.pk proposal_pk=view.get_proposal.pk %}">
-                {% trans 'Bestand verwijderen' %}
+                {% trans "Bestand verwijderen" %}
             </a>
         {% endif %}
         <input class="btn btn-primary continue-button ms-auto"

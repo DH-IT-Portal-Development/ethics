@@ -139,12 +139,10 @@ class ResearcherForm(
                 check_in_course=True
             )
             self.fields["supervisor"].label = _("Docent")
-            self.fields["supervisor"].help_text = _(
-                "Vul hier de docent van \
+            self.fields["supervisor"].help_text = _("Vul hier de docent van \
 de cursus in waarbinnen je deze portal moet doorlopen. De docent kan na afloop \
 de aanvraag inkijken in de portal. De studie zal niet in het semipublieke archief \
-van het FETC-GW worden opgenomen."
-            )
+van het FETC-GW worden opgenomen.")
 
         if instance.is_pre_assessment:
             self.fields["relation"].queryset = Relation.objects.filter(
@@ -359,10 +357,8 @@ class ResearchGoalForm(
             self.add_error(
                 "self_assessment",
                 forms.ValidationError(
-                    _(
-                        "Dit veld is verplicht, maar je kunt later terugkomen om hem \
-                    verder in te vullen."
-                    ),
+                    _("Dit veld is verplicht, maar je kunt later terugkomen om hem \
+                    verder in te vullen."),
                     code="required",
                 ),
             )

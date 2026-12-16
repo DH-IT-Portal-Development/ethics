@@ -194,15 +194,13 @@ class Study(models.Model):
             "Maakt je onderzoek gebruik van wils<u>on</u>bekwame volwassen "
             "deelnemers?"
         ),  # Note: Form labels with HTML are hard-coded in the Form meta class
-        help_text=_(
-            "Wilsonbekwame volwassenen zijn volwassenen waarvan \
+        help_text=_("Wilsonbekwame volwassenen zijn volwassenen waarvan \
 redelijkerwijs mag worden aangenomen dat ze onvoldoende kunnen inschatten \
 wat hun eventuele deelname allemaal behelst, en/of waarvan anderszins mag \
 worden aangenomen dat bewuste toestemming niet goed gerealiseerd kan worden \
 (bijvoorbeeld omdat ze niet goed hun eigen mening kunnen geven). \
 Hier dient in ieder geval altijd toestemming van een relevante \
-vertegenwoordiger te worden verkregen."
-        ),
+vertegenwoordiger te worden verkregen."),
         default=False,
     )
     legally_incapable_details = models.TextField(_("Licht toe"), blank=True)
@@ -211,12 +209,14 @@ vertegenwoordiger te worden verkregen."
         verbose_name=_(
             "Worden er bijzondere of gevoelige persoonsgegevens verzameld of gebruikt?"
         ),
-        help_text=_(
-            "Wat 'bijzondere of gevoelige persoonsgegevens' zijn kun je "
-            "vinden op <a href='https://utrechtuniversity.github.io/"
-            "dataprivacyhandbook/special-types-personal-data.html#special"
-            "-types-personal-data' target='_blank'>deze pagina</a> van "
-            "het UU Data Privacy Handbook."
+        help_text=mark_safe_lazy(
+            _(
+                "Wat 'bijzondere of gevoelige persoonsgegevens' zijn kun je "
+                "vinden op <a href='https://utrechtuniversity.github.io/"
+                "dataprivacyhandbook/special-types-personal-data.html#special"
+                "-types-personal-data' target='_blank'>deze pagina</a> van "
+                "het UU Data Privacy Handbook."
+            )
         ),
         null=True,
         blank=True,
@@ -226,11 +226,13 @@ vertegenwoordiger te worden verkregen."
         verbose_name=_(
             "Wat is de AVG grondslag voor het verzamelen van " "persoonsgegevens?"
         ),
-        help_text=_(
-            "Voor meer informatie over welke AVG grondslag op jouw onderzoek van "
-            "toepassing is, zie de flowchart in het "
-            "<a href='https://utrechtuniversity.github.io/dataprivacyhandbook/choose-legal-basis.html'"
-            " target='_blank'>UU Data Privacy Handbook</a>"
+        help_text=mark_safe_lazy(
+            _(
+                "Voor meer informatie over welke AVG grondslag op jouw onderzoek van "
+                "toepassing is, zie de flowchart in het "
+                "<a href='https://utrechtuniversity.github.io/dataprivacyhandbook/choose-legal-basis.html'"
+                " target='_blank'>UU Data Privacy Handbook</a>"
+            )
         ),
         choices=LegalBases.choices,
         null=True,
@@ -246,17 +248,17 @@ vertegenwoordiger te worden verkregen."
     )
 
     has_traits = models.BooleanField(
-        _(
-            "Deelnemers kunnen geïncludeerd worden op bepaalde bijzondere kenmerken. \
-Is dit in jouw onderzoek bij (een deel van) de deelnemers het geval?"
-        ),
-        help_text=_(
-            "In de meeste gevallen kun je dit soort gegevens alleen verzamelen als je \
+        _("Deelnemers kunnen geïncludeerd worden op bepaalde bijzondere kenmerken. \
+Is dit in jouw onderzoek bij (een deel van) de deelnemers het geval?"),
+        help_text=mark_safe_lazy(
+            _(
+                "In de meeste gevallen kun je dit soort gegevens alleen verzamelen als je \
 daar toestemming voor hebt: zie de \
 <a href='https://fetc-gw.wp.hum.uu.nl/wp-content/uploads/sites/336/2021/12/FETC-GW-Richtlijnen-voor-geinformeerde-toestemming-bij-wetenschappelijk-onderzoek-versie-1.1_21dec2021.pdf' target='_blank'>Richtlijnen voor geïnformeerde toestemming,</a> \
 ‘Bijzondere persoonsgegevens’. Is het in de praktijk onmogelijk of \
 disproportioneel moeilijk om om toestemming te vragen, neem dan \
 eerst contact op met de <a href='mailto:privacy.gw@uu.nl'>privacy officer</a>, voordat je je aanvraag indient."
+            )
         ),
         null=True,
         blank=True,
@@ -270,16 +272,12 @@ eerst contact op met de <a href='mailto:privacy.gw@uu.nl'>privacy officer</a>, v
     )
     traits_details = models.CharField(_("Namelijk"), max_length=200, blank=True)
     necessity = models.CharField(
-        _(
-            "Is het, om de onderzoeksvraag beantwoord te krijgen, \
+        _("Is het, om de onderzoeksvraag beantwoord te krijgen, \
 noodzakelijk om het geselecteerde type deelnemer aan het onderzoek te \
-laten meedoen?"
-        ),
-        help_text=_(
-            "Is het bijvoorbeeld noodzakelijk om kinderen te testen, \
+laten meedoen?"),
+        help_text=_("Is het bijvoorbeeld noodzakelijk om kinderen te testen, \
 of zou je de vraag ook kunnen beantwoorden door volwassen deelnemers \
-te testen?"
-        ),
+te testen?"),
         max_length=1,
         choices=YesNoDoubt.choices,
         blank=True,
@@ -295,11 +293,9 @@ te testen?"
     compensation = models.ForeignKey(
         Compensation,
         verbose_name=_("Welke vergoeding krijgen deelnemers voor hun deelname?"),
-        help_text=_(
-            "Het standaardbedrag voor vergoeding aan de deelnemers \
+        help_text=_("Het standaardbedrag voor vergoeding aan de deelnemers \
 is €10,- per uur. Minderjarigen mogen geen geld ontvangen, maar wel een \
-cadeautje."
-        ),
+cadeautje."),
         null=True,
         blank=True,
         on_delete=models.CASCADE,
@@ -329,12 +325,14 @@ cadeautje."
         verbose_name=_(
             "Hoe wordt het gedrag of de toestand van de deelnemer bij deze studie vastgelegd?"
         ),
-        help_text=_(
-            "Opnames zijn nooit anoniem en niet te anonimiseren. Let hierop "
-            "bij het gebruik van de term 'anoniem' of 'geanonimiseerd' in "
-            "je documenten voor deelnemers. Voor meer informatie, zie het UU Data Privacy Handbook over "
-            "<a href='https://utrechtuniversity.github.io/dataprivacyhandbook/pseudonymisation-anonymisation.html#pseudonymisation-anonymisation' target='_blank'>"
-            "anonimiseren en pseudonimiseren</a>."
+        help_text=mark_safe_lazy(
+            _(
+                "Opnames zijn nooit anoniem en niet te anonimiseren. Let hierop "
+                "bij het gebruik van de term 'anoniem' of 'geanonimiseerd' in "
+                "je documenten voor deelnemers. Voor meer informatie, zie het UU Data Privacy Handbook over "
+                "<a href='https://utrechtuniversity.github.io/dataprivacyhandbook/pseudonymisation-anonymisation.html#pseudonymisation-anonymisation' target='_blank'>"
+                "anonimiseren en pseudonimiseren</a>."
+            )
         ),
     )
 
@@ -390,12 +388,14 @@ cadeautje."
         blank=True,
     )
     negativity = models.CharField(
-        _(
-            "Bevat bovenstaand onderzoekstraject elementen die <em>tijdens"
-            "</em> de deelname zodanig belastend zijn dat deze vragen, "
-            "weerstand, of zelfs verontwaardiging zouden kunnen oproepen, "
-            "bijvoorbeeld bij collega-onderzoekers, bij de deelnemers zelf, "
-            "of bij ouders of andere vertegenwoordigers?"
+        mark_safe_lazy(
+            _(
+                "Bevat bovenstaand onderzoekstraject elementen die <em>tijdens"
+                "</em> de deelname zodanig belastend zijn dat deze vragen, "
+                "weerstand, of zelfs verontwaardiging zouden kunnen oproepen, "
+                "bijvoorbeeld bij collega-onderzoekers, bij de deelnemers zelf, "
+                "of bij ouders of andere vertegenwoordigers?"
+            )
         ),
         max_length=1,
         choices=YesNoDoubt.choices,
@@ -415,9 +415,11 @@ cadeautje."
     )
 
     risk = models.CharField(
-        _(
-            "Zijn er kwesties rondom de veiligheid van, of risico's voor de "
-            "deelnemers <em>tijdens of na</em> deelname aan het onderzoek?"
+        verbose_name=mark_safe_lazy(
+            _(
+                "Zijn er kwesties rondom de veiligheid van, of risico's voor de "
+                "deelnemers <em>tijdens of na</em> deelname aan het onderzoek?"
+            ),
         ),
         help_text=mark_safe_lazy(
             _(
@@ -579,25 +581,19 @@ cadeautje."
     # These fields are kept for posterity as to not break older proposals.
     passive_consent = models.BooleanField(
         _("Maak je gebruik van passieve toestemming?"),
-        help_text=mark_safe_lazy(
-            _(
-                'Wanneer je kinderen via een instelling \
+        help_text=mark_safe_lazy(_('Wanneer je kinderen via een instelling \
 (dus ook school) werft en je de ouders niet laat ondertekenen, maar in \
 plaats daarvan de leiding van die instelling, dan maak je gebruik van \
 passieve toestemming. Je kan de templates vinden op \
 <a href="https://intranet.uu.nl/documenten-ethische-toetsingscommissie-gw" \
-target="_blank">de FETC-GW-website</a>.'
-            )
-        ),
+target="_blank">de FETC-GW-website</a>.')),
         null=True,
         blank=True,
     )
     passive_consent_details = models.TextField(
-        _(
-            "Licht je antwoord toe. Wij willen je wijzen op het reglement, \
+        _("Licht je antwoord toe. Wij willen je wijzen op het reglement, \
 sectie 3.1 'd' en 'e'. Passive consent is slechts in enkele gevallen \
-toegestaan en draagt niet de voorkeur van de commissie."
-        ),
+toegestaan en draagt niet de voorkeur van de commissie."),
         blank=True,
     )
 

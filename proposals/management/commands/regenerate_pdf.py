@@ -29,12 +29,10 @@ class Command(BaseCommand):
             try:
                 proposal = Proposal.objects.get(reference_number=num)
             except Proposal.DoesNotExist:
-                raise CommandError(
-                    f"""
+                raise CommandError(f"""
                 Proposal with reference number {num} could not be found.
                 Aborting generation of all PDFs.
-                """
-                )
+                """)
             proposals.append(proposal)
         return proposals
 

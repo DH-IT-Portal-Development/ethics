@@ -67,7 +67,7 @@
     <div class="uu-container">
         <div class="col-12">
             {% with nav_items=proposal.available_urls active=4 %}
-                {% include 'base/navigation.html' %}
+                {% include "base/navigation.html" %}
             {% endwith %}
             <h2>{% trans "Informed consent formulieren uploaden" %}</h2>
             <p>
@@ -82,42 +82,42 @@
             <p>
                 {% blocktrans trimmed %}
                     Gebruik de juiste (meest recente) <a href="https://intranet.uu.nl/documenten-ethische-toetsingscommissie-gw"
-    target="blank">voorbeelddocumenten</a> voor de <em>informed consent</em>.
-                </li>
-            {% endblocktrans %}
-            {% blocktrans trimmed %}
-                Studenten moeten hun begeleider vragen om deze formulieren; dezelfde voorbeeldteksten, maar op niet-officiële formulieren, zijn te vinden op <a href="https://fetc-gw.wp.hum.uu.nl/voorbeelddocumenten/">deze pagina</a>.
-            {% endblocktrans %}
-        </p>
-        <p>
-            {% blocktrans trimmed %}
-                Let op dat je documenten geen redactionele fouten en/of taalfouten bevatten: een aanvraag kan hierom direct voor revisie worden teruggestuurd.
-            {% endblocktrans %}
-            {% blocktrans trimmed %}
-                Bij ontvangst worden alle bestandsnamen gewijzigd, zet hier dus geen belangrijke informatie in.
-            {% endblocktrans %}
-        </p>
-        {% if external_permission %}
-            <div class="info">
-                <p>
-                    {% blocktrans trimmed %}
-                        Omdat er in één of meer trajecten onderzoek wordt uitgevoerd op een externe locatie waar toestemming voor vereist is, vragen we daar om een tweede set Informed Consent formulieren voor het management van de instelling. Dat is bijvoorbeeld de schoolleiding of het departementshoofd van een zorginstelling. Voeg waar nodig ook een informatiebrief voor de ouders/verzorgers toe.
-                    {% endblocktrans %}
-                </p>
-            </div>
-        {% endif %}
-        <form action="" method="post" enctype="multipart/form-data">
-            {% csrf_token %}
-            {{ formset.management_form }}
-            {# Reset the counter, as we're looping again #}
-            {% counter extra_form_counter create 1 %}
-            {% for form in formset %}
-                {% if form.instance.study %}
-                    {# If it's connected to a study, use the study title and a simple div #}
-                    <div>
-                        {% with study=form.instance.study %}
-                            {% include 'studies/study_title.html' %}
-                        {% endwith %}
+                                                         target="blank">voorbeelddocumenten</a> voor de <em>informed consent</em>.
+                    </li>
+                {% endblocktrans %}
+                {% blocktrans trimmed %}
+                    Studenten moeten hun begeleider vragen om deze formulieren; dezelfde voorbeeldteksten, maar op niet-officiële formulieren, zijn te vinden op <a href="https://fetc-gw.wp.hum.uu.nl/voorbeelddocumenten/">deze pagina</a>.
+                {% endblocktrans %}
+            </p>
+            <p>
+                {% blocktrans trimmed %}
+                    Let op dat je documenten geen redactionele fouten en/of taalfouten bevatten: een aanvraag kan hierom direct voor revisie worden teruggestuurd.
+                {% endblocktrans %}
+                {% blocktrans trimmed %}
+                    Bij ontvangst worden alle bestandsnamen gewijzigd, zet hier dus geen belangrijke informatie in.
+                {% endblocktrans %}
+            </p>
+            {% if external_permission %}
+                <div class="info">
+                    <p>
+                        {% blocktrans trimmed %}
+                            Omdat er in één of meer trajecten onderzoek wordt uitgevoerd op een externe locatie waar toestemming voor vereist is, vragen we daar om een tweede set Informed Consent formulieren voor het management van de instelling. Dat is bijvoorbeeld de schoolleiding of het departementshoofd van een zorginstelling. Voeg waar nodig ook een informatiebrief voor de ouders/verzorgers toe.
+                        {% endblocktrans %}
+                    </p>
+                </div>
+            {% endif %}
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ formset.management_form }}
+                {# Reset the counter, as we're looping again #}
+                {% counter extra_form_counter create 1 %}
+                {% for form in formset %}
+                    {% if form.instance.study %}
+                        {# If it's connected to a study, use the study title and a simple div #}
+                        <div>
+                            {% with study=form.instance.study %}
+                                {% include "studies/study_title.html" %}
+                            {% endwith %}
                     {% else %}
                         {# If not, we have to do some fancy stuff for the extra forms #}
                         {% if form.instance.informed_consent or form.instance.briefing or form.instance.parents_information or form.instance.director_consent_information or form.instance.director_consent_declaration %}
@@ -133,15 +133,15 @@
                                    data-n="{% counter extra_form_counter value %}"
                                    style="display: none">
                                     <img src="{% static 'proposals/images/add.png' %}" />
-                                    {% trans 'Voeg extra formulieren toe' %}
+                                    {% trans "Voeg extra formulieren toe" %}
                                 </a>
                             </div>
                         {% endif %}
                         <div id="extra-{% counter extra_form_counter value %}"
                              data-used="{{ used }}">
-                            <h3>{% trans 'Extra formulieren' %} {% counter extra_form_counter value %}</h3>
+                            <h3>{% trans "Extra formulieren" %} {% counter extra_form_counter value %}</h3>
                             {% counter extra_form_counter increment 1 %}
-                        {% endif %}
+                    {% endif %}
                         <table>
                             {{ form.as_table }}
                         </table>

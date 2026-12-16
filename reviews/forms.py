@@ -18,7 +18,6 @@ from cdh.core.forms import (
 
 from django.core.exceptions import ValidationError
 
-
 SHORT_LONG_REVISE = [
     (True, _("korte route of revisie (2-weken)")),
     (False, _("lange route (4-weken)")),

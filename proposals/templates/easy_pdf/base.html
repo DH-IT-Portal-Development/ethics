@@ -8,7 +8,7 @@
             for base style.
             {% endcomment %}
             {% block layout_style %}
-                <style type="text/css">
+                <style>
                     @page {
                         /* beautify ignore:start */
                         size: {{ pagesize|default:"A4" }};
@@ -39,14 +39,12 @@
 
             {% block extra_style %}{% endblock %}
         {% endblock %}
-
     </head>
     <body>
         <div>
             {% block page_header %}{% endblock %}
 
             {% block content %}{% endblock %}
-
         </div>
         <div id="page-footer">
             {% block page_foot %}
@@ -54,7 +52,6 @@
                 <pdf:pagenumber />
                 {% endcomment %}
             {% endblock %}
-
         </div>
     </body>
 </html>

@@ -7,7 +7,7 @@
 {% load cdh_filters %}
 
 {% block extra_style %}
-    <style type="text/css">
+    <style>
         @font-face {
             font-family: "Open Sans";
             src: url('proposals/static/proposals/pdf_font/OpenSans-Regular.ttf');
@@ -106,13 +106,13 @@
                 {% endblocktrans %}
             </h1>
             <p>
-                {% trans 'Huidige staat van de aanvraag' %}: <em>{{ proposal.get_status_display }}</em>
+                {% trans "Huidige staat van de aanvraag" %}: <em>{{ proposal.get_status_display }}</em>
             </p>
-            <h2>{% trans 'Indiener' %}</h2>
+            <h2>{% trans "Indiener" %}</h2>
             <div class="table">
-                <div class="question">{% trans 'Naam' %}</div>
+                <div class="question">{% trans "Naam" %}</div>
                 <div class="answer">{{ proposal.created_by.get_full_name }}</div>
-                <div class="question">{% trans 'E-mail' %}</div>
+                <div class="question">{% trans "E-mail" %}</div>
                 <div class="answer">{{ proposal.created_by.email }}</div>
             </div>
             {% for section in sections %}

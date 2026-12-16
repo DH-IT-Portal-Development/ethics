@@ -24,7 +24,7 @@
 {% endblock %}
 
 {% block pre-messages-content %}
-    {% include 'main/index_parts/cover.html' %}
+    {% include "main/index_parts/cover.html" %}
     <div class="uu-hero">
         <h2>{% trans "Startpagina" %}</h2>
     </div>
@@ -45,16 +45,16 @@
                     Klik <a href="http://fetc-gw.wp.hum.uu.nl">hier</a> om terug te keren naar de FETC-GW-website.
                 {% endblocktrans %}
             </p>
-            <h4>{% trans 'Contact' %}</h4>
+            <h4>{% trans "Contact" %}</h4>
             <p>
-                <strong>{% trans 'Secretaris FETC-GW' %}</strong>
+                <strong>{% trans "Secretaris FETC-GW" %}</strong>
                 <br />
                 <span class="email" data-email="fetc-gw">
                     <i>{% trans "Om hier een e-mail adres te zien moet Javascript aan staan" %}</i>
                 </span>
             </p>
             <p>
-                <strong>{% trans 'Technische ondersteuning' %}</strong>
+                <strong>{% trans "Technische ondersteuning" %}</strong>
                 <br />
                 <span class="email" data-email="portalsupport.gw">
                     <i>{% trans "Om hier een e-mail adres te zien moet Javascript aan staan" %}</i>
@@ -71,7 +71,7 @@
             </p>
             {% if show_saml %}
                 <a href="{% url 'saml-login' %}?next={{ next }}" class="btn btn-primary">
-                    {% trans 'Log in met je Solis-ID' %}
+                    {% trans "Log in met je Solis-ID" %}
                     {% if login_descriptors %}(SAML){% endif %}
                 </a>
             {% endif %}
@@ -79,7 +79,7 @@
             {% if show_saml and show_django %}<div class="mt-1"></div>{% endif %}
             {% if show_django %}
                 <a href="{% url 'login' %}?next={{ next }}" class="btn btn-primary">
-                    {% trans 'Log in met je Solis-ID' %}
+                    {% trans "Log in met je Solis-ID" %}
                     {% if login_descriptors %}(Non-SAML){% endif %}
                 </a>
             {% endif %}

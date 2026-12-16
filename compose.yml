@@ -1,0 +1,87 @@
+name: ethics
+services:
+  db:
+    hostname: mariadb
+    image: mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: dev-example
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-u", "root", "-pdev-example"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    volumes:
+      - dbdata:/var/lib/mysql:rw
+
+  django: &django
+    hostname: django
+    build:
+      dockerfile_inline: |
+        FROM python:3.13-trixie
+        WORKDIR /build/
+        COPY ./requirements.in /build/
+        # apt cache
+        RUN --mount=type=cache,target=/var/cache/apt \
+            apt-get update && apt-get install -y \
+            libmariadb-dev gcc zlib1g-dev tcl8.6-dev tk8.6-dev python3-tk python3-dev \
+            libldap2-dev libsasl2-dev libssl-dev gettext uwsgi-plugin-python3 \
+            libpoppler-cpp-dev xmlsec1 libcairo2-dev mariadb-client
+        # pip cache
+        RUN --mount=type=cache,target=/root/.cache/pip \
+            pip install --upgrade pip && \
+            pip install -r requirements.in
+        WORKDIR /app/
+        EXPOSE 8000
+        CMD cp -r /build/src ./src          && \
+            python manage.py compilemessages && \
+            python manage.py runserver 0.0.0.0:8000 --nothreading --noreload
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app/:rw
+    environment:
+      DJANGO_SETTINGS_MODULE: fetc.settings-docker
+    # Below allows for debugging with pdb etc.
+    stdin_open: true
+    tty: true
+    profiles: ["default"]
+
+  django-dsc:
+  # A service with which to develop/debug DSC. Starts with pdb and
+  # without threading or autoreloading. Create a .env to set DSC_LOCATION
+    <<: *django
+    profiles: ["dsc"]
+    volumes:
+      - ./:/app/:rw
+      - ${DSC_LOCATION:-./dsc}:/dsc/:rw
+    command:
+      - bash
+      - -c
+      - |
+        cp -r /build/src ./src         && \
+        pip install /dsc/ pdbpp         && \
+        python manage.py compilemessages && \
+        python -m pdb -c continue manage.py  \
+        runserver 0.0.0.0:8000 --nothreading --noreload
+
+  django-first-run:
+    <<: *django
+    profiles: ["first-run"]
+    command:
+      - bash
+      - -c
+      - |
+        cp -r /build/src ./src                                  &&
+        mariadb -h mariadb -P 3306 -u root --password=dev-example \
+        --execute="CREATE DATABASE ethics CHARACTER SET utf8mb4    \
+        COLLATE utf8mb4_unicode_ci;"                               &&
+        python manage.py migrate                                    &&
+        python manage.py load_fixtures
+
+volumes:
+  dbdata:
+

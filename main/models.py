@@ -4,6 +4,10 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import User
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django.utils.functional import lazy
+from django.utils.safestring import mark_safe, SafeString
+
+mark_safe_lazy = lazy(mark_safe, SafeString)
 
 logger = logging.getLogger("ethics.main")
 
@@ -82,24 +86,20 @@ class SettingModel(models.Model):
         blank=True,
     )
     supervision = models.BooleanField(
-        _(
-            "Vindt het afnemen van de taak plaats onder het toeziend oog \
-van de leraar of een ander persoon die bevoegd is?"
-        ),
+        _("Vindt het afnemen van de taak plaats onder het toeziend oog \
+van de leraar of een ander persoon die bevoegd is?"),
         null=True,
         blank=True,
     )
     leader_has_coc = models.BooleanField(
         _("Is de testleider in het bezit van een VOG?"),
-        help_text=_(
-            'Iedereen die op een school werkt moet in het bezit \
+        help_text=mark_safe_lazy(_('Iedereen die op een school werkt moet in het bezit \
         zijn van een Verklaring Omtrent Gedrag (VOG, zie \
         <a href="https://www.justis.nl/producten/vog/" \
         target="_blank">https://www.justis.nl/producten/vog/</a>). \
         Het is de verantwoordelijkheid van de school om hierom te vragen. \
         De FETC-GW neemt hierin een adviserende rol en wil de onderzoekers \
-        waarschuwen dat de school om een VOG kan vragen.'
-        ),
+        waarschuwen dat de school om een VOG kan vragen.')),
         null=True,
         blank=True,
     )

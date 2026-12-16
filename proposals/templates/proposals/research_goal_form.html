@@ -9,9 +9,7 @@
 
 {% block html_head %}
     {{ block.super }}
-    <script type="text/javascript"
-            charset="utf8"
-            src="{% static 'proposals/js/word_counter.js' %}"></script>
+    <script charset="utf8" src="{% static 'proposals/js/word_counter.js' %}"></script>
     <script>
     $(function () {
         // adds running wordcounter for the summary and self_assessment text fields

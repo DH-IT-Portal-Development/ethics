@@ -18,7 +18,6 @@ from django.utils.deconstruct import deconstructible
 
 from main.utils import AvailableURL, get_secretary
 
-
 __all__ = [
     "generate_ref_number",
     "generate_revision_ref_number",

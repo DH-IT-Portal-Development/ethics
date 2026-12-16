@@ -1,6 +1,10 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.utils.translation import gettext_lazy as _
+from django.utils.functional import lazy
+from django.utils.safestring import mark_safe, SafeString
+
+mark_safe_lazy = lazy(mark_safe, SafeString)
 
 from main.models import SettingModel
 
@@ -10,13 +14,11 @@ class Session(SettingModel):
 
     repeats = models.PositiveBigIntegerField(
         _("Hoe vaak wordt per deelnemer deze sessie uitgevoerd?"),
-        help_text=_(
-            "Het kan zijn dat een zelfde sessie meerdere keren moet worden \
+        help_text=_("Het kan zijn dat een zelfde sessie meerdere keren moet worden \
                     uitgevoerd. Als dit het geval is, kun je dat hier \
                     aangeven. Als er variatie zit in de verschillende \
                     sessies van je onderzoek, maak dan een nieuwe sessie \
-                    aan voor elke unieke sessie."
-        ),
+                    aan voor elke unieke sessie."),
         null=False,
         default=1,
         validators=[
@@ -26,13 +28,15 @@ class Session(SettingModel):
     )
 
     tasks_duration = models.PositiveIntegerField(
-        _(
-            "De totale geschatte netto taakduur van je sessie komt "
-            "op basis van je opgave per taak uit op <strong>%d minuten</strong>. "
-            "Hoeveel minuten duurt de totale sessie, inclusief ontvangst, "
-            "instructies per taak, pauzes tussen taken, en debriefing? "
-            "(bij labbezoek dus van binnenkomst tot vertrek en bij een "
-            "focus-groep van ontvangst tot afsluiting)"
+        mark_safe_lazy(
+            _(
+                "De totale geschatte netto taakduur van je sessie komt "
+                "op basis van je opgave per taak uit op <strong>%d minuten</strong>. "
+                "Hoeveel minuten duurt de totale sessie, inclusief ontvangst, "
+                "instructies per taak, pauzes tussen taken, en debriefing? "
+                "(bij labbezoek dus van binnenkomst tot vertrek en bij een "
+                "focus-groep van ontvangst tot afsluiting)"
+            )
         ),
         null=True,
         blank=True,
@@ -91,13 +95,11 @@ class Task(models.Model):
 
     repeats = models.PositiveBigIntegerField(
         _("Hoe vaak voert een deelnemer deze taak uit binnen deze sessie?"),
-        help_text=_(
-            "Het kan zijn dat eenzelfde taak meerdere keren moet worden \
+        help_text=_("Het kan zijn dat eenzelfde taak meerdere keren moet worden \
                     uitgevoerd binnen een sessie. Als dit het geval is, kun je dat hier \
                     aangeven. Als er variatie zit in de verschillende \
                     taken van deze sessie, maak dan een nieuwe taak \
-                    aan voor elke unieke taak binnen deze sessie."
-        ),
+                    aan voor elke unieke taak binnen deze sessie."),
         null=False,
         default=1,
         validators=[
@@ -107,12 +109,14 @@ class Task(models.Model):
     )
 
     duration = models.PositiveIntegerField(
-        _(
-            "Wat is de duur van deze taak van begin tot eind in <strong>minuten</strong>, \
+        mark_safe_lazy(
+            _(
+                "Wat is de duur van deze taak van begin tot eind in <strong>minuten</strong>, \
 dus vanaf het moment dat de taak van start gaat tot en met het einde van de taak \
 (exclusief instructie maar inclusief oefensessie)? \
 Indien de taakduur per deelnemer varieert (self-paced taak of task-to-criterion), \
 geef dan <strong>het redelijkerwijs te verwachten maximum op</strong>."
+            )
         ),
         default=0,
         validators=[MinValueValidator(1)],

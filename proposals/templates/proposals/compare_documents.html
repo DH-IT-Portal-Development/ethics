@@ -1,4 +1,4 @@
-{% extends 'base/fetc_base.html' %}
+{% extends "base/fetc_base.html" %}
 
 {% load static %}
 {% load i18n %}
@@ -9,7 +9,7 @@
 {% endblock %}
 
 {% block html_head %}
-    <link rel="stylesheet" type="text/css" href="{% static 'main/diff.css' %}">
+    <link rel="stylesheet" href="{% static 'main/diff.css' %}">
     <script src="{% static 'main/js/htmldiff.js' %}"></script>
     <script defer>
         $(function () {
@@ -47,7 +47,7 @@
 {% block content %}
     <div class="uu-container">
         <div class="col-12">
-            <h2>{% trans 'Vergelijk documenten' %}</h2>
+            <h2>{% trans "Vergelijk documenten" %}</h2>
             <p>
                 {% blocktrans trimmed %}
                     Hier kan je twee versies van een document vergelijken. Standaard
@@ -69,12 +69,13 @@
                 </h4>
                 <button id="button-split"
                         class="float-end btn btn-secondary"
-                        style="display: none">{% trans 'Bekijk apart' %}</button>
-                <button id="button-combined" class="float-end btn btn-secondary">{% trans 'Bekijk gecombineerd' %}</button>
+                        style="display: none">{% trans "Bekijk apart" %}</button>
+                <button id="button-combined"
+                        class="float-end btn btn-secondary">{% trans "Bekijk gecombineerd" %}</button>
             </div>
             <div class="warning alert alert-info mt-4"
                  style="display: none;
-                        clear: both">{% trans 'Er zijn geen wijzigingen gevonden in dit document!' %}</div>
+                        clear: both">{% trans "Er zijn geen wijzigingen gevonden in dit document!" %}</div>
         </div>
         <div class="uu-container document-compare">
             <div class="col-6">
@@ -98,4 +99,4 @@
             <div class="col-6 split_view diff" id="new_text">{{ new_text|linebreaks }}</div>
             <div class="col-12 diff" id="combined_text" style="display: none"></div>
         </div>
-    {% endblock %}
+{% endblock %}

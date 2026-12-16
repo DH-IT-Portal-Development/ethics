@@ -28,9 +28,7 @@
                             <td>{{ proposal.reference_number }}</td>
                             <td>{{ proposal.title }}</td>
                             <td>{{ proposal.created_by.get_full_name }}</td>
-                            <td>
-                                {% if proposal.supervisor %}{{ proposal.supervisor.get_full_name }}{% endif %}
-                            </td>
+                            <td>{% if proposal.supervisor %}{{ proposal.supervisor.get_full_name }}{% endif %}</td>
                             <td>{{ proposal.date_confirmed|date:"Y-m-d" }}</td>
                             <td>
                                 {# Bad translation hack #}

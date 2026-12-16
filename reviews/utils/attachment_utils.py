@@ -4,7 +4,6 @@ from django.urls import reverse
 from main.utils import renderable
 from proposals.models import Proposal
 
-
 # The following is a copy of the DocItem class from
 # documents_list.py. I prefer to copy it here so that we
 # can in the future just delete said file entirely

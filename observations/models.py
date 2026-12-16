@@ -98,10 +98,8 @@ class Observation(SettingModel):
     )
 
     needs_approval = models.BooleanField(
-        _(
-            "Heb je toestemming nodig van een (samenwerkende) instantie \
-om deze observatie te mogen uitvoeren?"
-        ),
+        _("Heb je toestemming nodig van een (samenwerkende) instantie \
+om deze observatie te mogen uitvoeren?"),
         default=False,
     )
 
