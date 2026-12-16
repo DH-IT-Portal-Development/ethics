@@ -194,7 +194,9 @@ class Proposal(models.Model):
         Institution,
         verbose_name=_("Aan welk onderzoeksinstituut ben je verbonden?"),
         on_delete=models.PROTECT,
-        help_text=_("Algemene Kamer: OFR, OGK, ICON <br/>" "Linguïstiek Kamer: ILS"),
+        help_text=mark_safe_lazy(
+            _("Algemene Kamer: OFR, OGK, ICON <br/>" "Linguïstiek Kamer: ILS")
+        ),
     )
 
     date_start = models.DateField(
@@ -438,13 +440,15 @@ identiek zijn aan een vorige titel van een aanvraag die je hebt ingediend."),
             "Doorlopen alle deelnemers hetzelfde onderzoekstraject, zonder "
             "noemenswaardige verschillen in taken en belasting?"
         ),
-        help_text=_(
-            "Daar waar de verschillen klein en qua belasting of "
-            "risico irrelevant zijn is sprake van in essentie hetzelfde "
-            "traject. "
-            "Let op: als verschillende groepen deelnemers verschillende "
-            "<i>soorten</i> taken krijgen, dan zijn dit "
-            "afzonderlijke trajecten."
+        help_text=mark_safe_lazy(
+            _(
+                "Daar waar de verschillen klein en qua belasting of "
+                "risico irrelevant zijn is sprake van in essentie hetzelfde "
+                "traject. "
+                "Let op: als verschillende groepen deelnemers verschillende "
+                "<i>soorten</i> taken krijgen, dan zijn dit "
+                "afzonderlijke trajecten."
+            )
         ),
         blank=True,
         null=True,
@@ -481,7 +485,9 @@ identiek zijn aan een vorige titel van een aanvraag die je hebt ingediend."),
         _("Privacy/AVG"),
         null=True,
         choices=PrivacyChoices.choices,
-        help_text=_("Contact: <a href='mailto:privacy.gw@uu.nl'>privacy officer</a>"),
+        help_text=mark_safe_lazy(
+            _("Contact: <a href='mailto:privacy.gw@uu.nl'>privacy officer</a>")
+        ),
     )
 
     privacy_choice_details = models.TextField(
@@ -505,8 +511,8 @@ identiek zijn aan een vorige titel van een aanvraag die je hebt ingediend."),
         _("Data Management Plan"),
         null=True,
         choices=DmpChoices.choices,
-        help_text=_(
-            "Contact: <a href='mailto:datamanagement.gw@uu.nl'>datamanager</a>"
+        help_text=mark_safe_lazy(
+            _("Contact: <a href='mailto:datamanagement.gw@uu.nl'>datamanager</a>")
         ),
     )
 
@@ -668,7 +674,8 @@ Als dat wel moet, geef dan hier aan wat de reden is:"),
         verbose_name=_("Promotor/Begeleider"),
         blank=True,
         null=True,
-        help_text=_("""Je aanvraag moet, als je alles hebt ingevuld, via de portal 
+        help_text=mark_safe_lazy(
+            _("""Je aanvraag moet, als je alles hebt ingevuld, via de portal 
                     naar je promotor of begeleider gestuurd worden. Deze persoon 
                     is de eindverantwoordelijk onderzoeker, en zal de aanvraag 
                     vervolgens waar nodig kunnen aanpassen en indienen bij de FETC-GW.
@@ -677,7 +684,8 @@ Als dat wel moet, geef dan hier aan wat de reden is:"),
                     waarschijnlijk eerst één keer inloggen in deze portal. 
                     Je kunt nog wel verder met de aanvraag, maar vergeet dit veld 
                     niet in te vullen voor je de aanvraag indient. Je aanvraag 
-                    zal dan namelijk niet in behandeling kunnen worden genomen."""),
+                    zal dan namelijk niet in behandeling kunnen worden genomen.""")
+        ),
         on_delete=models.CASCADE,
     )
 

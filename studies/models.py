@@ -209,12 +209,14 @@ vertegenwoordiger te worden verkregen."),
         verbose_name=_(
             "Worden er bijzondere of gevoelige persoonsgegevens verzameld of gebruikt?"
         ),
-        help_text=_(
-            "Wat 'bijzondere of gevoelige persoonsgegevens' zijn kun je "
-            "vinden op <a href='https://utrechtuniversity.github.io/"
-            "dataprivacyhandbook/special-types-personal-data.html#special"
-            "-types-personal-data' target='_blank'>deze pagina</a> van "
-            "het UU Data Privacy Handbook."
+        help_text=mark_safe_lazy(
+            _(
+                "Wat 'bijzondere of gevoelige persoonsgegevens' zijn kun je "
+                "vinden op <a href='https://utrechtuniversity.github.io/"
+                "dataprivacyhandbook/special-types-personal-data.html#special"
+                "-types-personal-data' target='_blank'>deze pagina</a> van "
+                "het UU Data Privacy Handbook."
+            )
         ),
         null=True,
         blank=True,
@@ -224,11 +226,13 @@ vertegenwoordiger te worden verkregen."),
         verbose_name=_(
             "Wat is de AVG grondslag voor het verzamelen van " "persoonsgegevens?"
         ),
-        help_text=_(
-            "Voor meer informatie over welke AVG grondslag op jouw onderzoek van "
-            "toepassing is, zie de flowchart in het "
-            "<a href='https://utrechtuniversity.github.io/dataprivacyhandbook/choose-legal-basis.html'"
-            " target='_blank'>UU Data Privacy Handbook</a>"
+        help_text=mark_safe_lazy(
+            _(
+                "Voor meer informatie over welke AVG grondslag op jouw onderzoek van "
+                "toepassing is, zie de flowchart in het "
+                "<a href='https://utrechtuniversity.github.io/dataprivacyhandbook/choose-legal-basis.html'"
+                " target='_blank'>UU Data Privacy Handbook</a>"
+            )
         ),
         choices=LegalBases.choices,
         null=True,
@@ -246,13 +250,15 @@ vertegenwoordiger te worden verkregen."),
     has_traits = models.BooleanField(
         _("Deelnemers kunnen geïncludeerd worden op bepaalde bijzondere kenmerken. \
 Is dit in jouw onderzoek bij (een deel van) de deelnemers het geval?"),
-        help_text=_(
-            "In de meeste gevallen kun je dit soort gegevens alleen verzamelen als je \
+        help_text=mark_safe_lazy(
+            _(
+                "In de meeste gevallen kun je dit soort gegevens alleen verzamelen als je \
 daar toestemming voor hebt: zie de \
 <a href='https://fetc-gw.wp.hum.uu.nl/wp-content/uploads/sites/336/2021/12/FETC-GW-Richtlijnen-voor-geinformeerde-toestemming-bij-wetenschappelijk-onderzoek-versie-1.1_21dec2021.pdf' target='_blank'>Richtlijnen voor geïnformeerde toestemming,</a> \
 ‘Bijzondere persoonsgegevens’. Is het in de praktijk onmogelijk of \
 disproportioneel moeilijk om om toestemming te vragen, neem dan \
 eerst contact op met de <a href='mailto:privacy.gw@uu.nl'>privacy officer</a>, voordat je je aanvraag indient."
+            )
         ),
         null=True,
         blank=True,
@@ -319,12 +325,14 @@ cadeautje."),
         verbose_name=_(
             "Hoe wordt het gedrag of de toestand van de deelnemer bij deze studie vastgelegd?"
         ),
-        help_text=_(
-            "Opnames zijn nooit anoniem en niet te anonimiseren. Let hierop "
-            "bij het gebruik van de term 'anoniem' of 'geanonimiseerd' in "
-            "je documenten voor deelnemers. Voor meer informatie, zie het UU Data Privacy Handbook over "
-            "<a href='https://utrechtuniversity.github.io/dataprivacyhandbook/pseudonymisation-anonymisation.html#pseudonymisation-anonymisation' target='_blank'>"
-            "anonimiseren en pseudonimiseren</a>."
+        help_text=mark_safe_lazy(
+            _(
+                "Opnames zijn nooit anoniem en niet te anonimiseren. Let hierop "
+                "bij het gebruik van de term 'anoniem' of 'geanonimiseerd' in "
+                "je documenten voor deelnemers. Voor meer informatie, zie het UU Data Privacy Handbook over "
+                "<a href='https://utrechtuniversity.github.io/dataprivacyhandbook/pseudonymisation-anonymisation.html#pseudonymisation-anonymisation' target='_blank'>"
+                "anonimiseren en pseudonimiseren</a>."
+            )
         ),
     )
 
@@ -380,12 +388,14 @@ cadeautje."),
         blank=True,
     )
     negativity = models.CharField(
-        _(
-            "Bevat bovenstaand onderzoekstraject elementen die <em>tijdens"
-            "</em> de deelname zodanig belastend zijn dat deze vragen, "
-            "weerstand, of zelfs verontwaardiging zouden kunnen oproepen, "
-            "bijvoorbeeld bij collega-onderzoekers, bij de deelnemers zelf, "
-            "of bij ouders of andere vertegenwoordigers?"
+        mark_safe_lazy(
+            _(
+                "Bevat bovenstaand onderzoekstraject elementen die <em>tijdens"
+                "</em> de deelname zodanig belastend zijn dat deze vragen, "
+                "weerstand, of zelfs verontwaardiging zouden kunnen oproepen, "
+                "bijvoorbeeld bij collega-onderzoekers, bij de deelnemers zelf, "
+                "of bij ouders of andere vertegenwoordigers?"
+            )
         ),
         max_length=1,
         choices=YesNoDoubt.choices,
@@ -405,9 +415,11 @@ cadeautje."),
     )
 
     risk = models.CharField(
-        _(
-            "Zijn er kwesties rondom de veiligheid van, of risico's voor de "
-            "deelnemers <em>tijdens of na</em> deelname aan het onderzoek?"
+        verbose_name=mark_safe_lazy(
+            _(
+                "Zijn er kwesties rondom de veiligheid van, of risico's voor de "
+                "deelnemers <em>tijdens of na</em> deelname aan het onderzoek?"
+            ),
         ),
         help_text=mark_safe_lazy(
             _(
