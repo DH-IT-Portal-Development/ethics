@@ -22,7 +22,7 @@ bpython==0.25
     # via
     #   -r requirements.in
     #   cdh-django-core
-cdh-django-core[core,federated-auth,files,mail,recommended,rest,vue] @ git+https://github.com/CentreForDigitalHumanities/django-shared-core.git
+cdh-django-core[core,federated-auth,files,mail,recommended,rest,vue] @ git+https://github.com/CentreForDigitalHumanities/django-shared-core.git@v3.2.0
     # via -r requirements.in
 certifi==2026.11.20
     # via
@@ -43,7 +43,6 @@ closure==20191111
 cryptography==51.0.1
     # via
     #   cdh-django-core
-    #   djangosaml2
     #   pyopenssl
     #   pysaml2
 cssbeautifier==2.0.3
@@ -62,7 +61,7 @@ defusedxml==0.7.1
     #   pysaml2
 deprecated==3.0.1
     # via cdh-django-core
-django==5.2.20
+django==4.2.30
     # via
     #   -r requirements.in
     #   cdh-django-core
@@ -85,7 +84,7 @@ django-csp==3.8
     # via
     #   -r requirements.in
     #   cdh-django-core
-django-debug-toolbar==9.0.0
+django-debug-toolbar==6.3.0
     # via
     #   -r requirements.in
     #   cdh-django-core
@@ -93,13 +92,13 @@ django-extensions==4.1
     # via
     #   -r requirements.in
     #   cdh-django-core
-django-filter==26.2
+django-filter==25.1
     # via cdh-django-core
 django-impersonate==1.9.5
     # via
     #   -r requirements.in
     #   cdh-django-core
-django-modeltranslation==0.20.6
+django-modeltranslation==0.19.17
     # via
     #   -r requirements.in
     #   cdh-django-core
@@ -109,15 +108,15 @@ django-simple-menu==2.1.4.post1
     #   cdh-django-core
 django-user-agents==0.4.0
     # via -r requirements.in
-djangorestframework==3.18.3
+djangorestframework==3.17.2
     # via
     #   -r requirements.in
     #   cdh-django-core
-djangosaml2==1.13.0
+djangosaml2==1.12.0
     # via
     #   -r requirements.in
     #   cdh-django-core
-djlint==1.54.8
+djlint==1.54.9
     # via -r requirements.in
 docutils==0.22.4
     # via
@@ -195,9 +194,7 @@ pygments==2.21.0
 pyjwt==2.15.1
     # via cdh-django-core
 pyopenssl==26.5.1
-    # via
-    #   djangosaml2
-    #   pysaml2
+    # via pysaml2
 pypdf==7.4.0
     # via xhtml2pdf
 pysaml2==7.5.5
@@ -276,8 +273,6 @@ tinycss2==1.5.1
     # via
     #   cssselect2
     #   svglib
-typing-extensions==4.16.0
-    # via django-modeltranslation
 tzdata==2026.6
     # via python-dateutil
 ua-parser==1.0.2
